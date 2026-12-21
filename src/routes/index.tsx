@@ -147,6 +147,72 @@ const FEATURED: Project[] = [
     metric: "AI CASHBACK ENGINE",
     links: [{ label: "Code ↗", href: "https://github.com/Sanny-Un-Sowadh-Wamik/thevaultr" }],
   },
+  {
+    num: "05",
+    tag: "PYTHON · DUCKDB · DBT · AIRFLOW · TERRAFORM",
+    title: { en: "Victorian Liquor-Licence Lakehouse", jp: "ビクトリア州酒類ライセンス・レイクハウス" },
+    body: {
+      en: "Bronze/silver/gold lakehouse over 56 monthly Liquor Control Victoria snapshots (1.33M rows, 32,668 licences): four source layouts reconciled, SCD2 licence history (57,110 versions) and 67,105 change events. DuckDB + dbt (11 models, 29 tests), data contracts and quality gates; a cold rebuild takes 121 s at $0. The Airflow DAG and Terraform module are written and validated, not deployed.",
+      jp: "リカー・コントロール・ビクトリアの月次スナップショット56か月分（133万行、32,668ライセンス）に対するブロンズ/シルバー/ゴールドのレイクハウス。4種類のソース形式を統合し、SCD2履歴（57,110バージョン）と67,105件の変更イベントを生成。DuckDB＋dbt（11モデル、29テスト）、データ契約と品質ゲート。フル再構築は121秒・費用$0。Airflow DAGとTerraformモジュールは作成・検証済み（未デプロイ）。",
+    },
+    metric: "1.33M ROWS · 57,110 SCD2 VERSIONS",
+    links: [{ label: "Code ↗", href: "https://github.com/Sanny-Un-Sowadh-Wamik/liquor-licence-lakehouse" }],
+  },
+  {
+    num: "06",
+    tag: "JAVASCRIPT · POWER BI (TMDL) · DAX · PYTHON",
+    title: { en: "Liquor Licence Market Dashboard", jp: "酒類ライセンス市場ダッシュボード" },
+    body: {
+      en: "An offline five-page dashboard on the licence register (growth, geography, churn, CBD foot traffic, method), with council-level per-1,000-resident rates from ABS and City of Melbourne pedestrian counts. Ships a generated Power BI semantic model (22 DAX measures, row-level security; not opened in Power BI Desktop), a data dictionary and a five-finding insights memo. Light and dark appearance.",
+      jp: "ライセンス台帳に基づくオフライン5ページのダッシュボード（成長、地理、離脱、CBD人流、手法）。ABSの人口と市の歩行者カウントで議会別の人口1,000人あたり指標を算出。生成したPower BIセマンティックモデル（DAX 22指標、行レベルセキュリティ。Power BI Desktopでは未検証）、データ辞書、5つの発見を含むインサイトメモ付き。ライト/ダーク対応。",
+    },
+    metric: "5 PAGES · 22 DAX MEASURES",
+    links: [{ label: "Code ↗", href: "https://github.com/Sanny-Un-Sowadh-Wamik/licence-market-dashboard" }],
+  },
+  {
+    num: "07",
+    tag: "PYTHON · RAG · BM25 + DENSE · RERANKING · FASTAPI",
+    title: { en: "Liquor-Law RAG with Evaluation", jp: "酒類法RAGと評価" },
+    body: {
+      en: "Retrieval-augmented Q&A over 66 Liquor Control Victoria guidance pages: hybrid BM25 + dense retrieval, cross-encoder reranking, a citation verifier and a read-only query tool over the licence data. Scored on 81 hand-written questions (54 held out): 69% factual, 100% correct refusals on unanswerable questions, 2% false refusals. Extractive generator, no LLM evaluated; the Act itself is not ingested because its host blocks automated access.",
+      jp: "リカー・コントロール・ビクトリアのガイダンス66ページに対する検索拡張Q&A。BM25＋密ベクトルのハイブリッド検索、クロスエンコーダ再ランク、引用検証、ライセンスデータへの読み取り専用クエリツール。手書き81問（うち54問はホールドアウト）で評価：事実質問69%、回答不能質問への拒否100%、誤拒否2%。抽出型ジェネレータでLLMは未評価。法律本文はホスト側が自動アクセスを拒否するため未取り込み。",
+    },
+    metric: "69% FACTUAL · 100% REFUSALS",
+    links: [{ label: "Code ↗", href: "https://github.com/Sanny-Un-Sowadh-Wamik/liquor-law-rag" }],
+  },
+  {
+    num: "08",
+    tag: "PYTHON · CAUSAL INFERENCE · FORECASTING · LIGHTGBM",
+    title: { en: "Late-Night Licences vs Foot Traffic", jp: "深夜営業ライセンスと歩行者数" },
+    body: {
+      en: "Do late-night licences lift CBD foot traffic? A pre-registered difference-in-differences (Callaway–Sant'Anna estimator written from scratch and validated by simulation, where plain TWFE was biased) over 34 treated and 21 never-treated sensors. Estimate +5.7% (95% CI −0.5% to +13.1%): inconclusive at this sample size, placebos null. Plus rolling-origin forecasting benchmarks.",
+      jp: "深夜営業ライセンスはCBDの歩行者数を押し上げるか？事前登録した差の差分析（Callaway–Sant'Anna推定量を自作しシミュレーションで検証。単純なTWFEは偏りあり）。処置34・未処置21のセンサー。推定+5.7%（95%信頼区間 −0.5%〜+13.1%）でこのサンプルでは決定的ではなく、プラセボは無効果。ローリングオリジン予測のベンチマーク付き。",
+    },
+    metric: "+5.7% · 95% CI −0.5% TO +13.1%",
+    links: [{ label: "Code ↗", href: "https://github.com/Sanny-Un-Sowadh-Wamik/latenight-footfall" }],
+  },
+  {
+    num: "09",
+    tag: "PYTHON · AGENTS · TOOL USE · EVALS · FASTAPI",
+    title: { en: "ASX Drinks Research Agent", jp: "ASX飲料リサーチ・エージェント" },
+    body: {
+      en: "A tool-using agent that reads Endeavour Group's published results documents and writes notes where every figure has a page and a verbatim quote; unsupported facts are dropped. Step/token/time budgets, replayable traces, prompt-injection defences, advice refusals. 100% fact recall on 20 tasks (a development-set result) vs 45% for a single-shot baseline. ASX's own site is not scraped: its terms prohibit it.",
+      jp: "Endeavour Groupの公開決算資料を読み、すべての数値にページと原文引用を付けてノートを作成するツール利用エージェント。裏付けのない事実は除外。ステップ/トークン/時間の予算、再生可能なトレース、プロンプトインジェクション対策、投資助言の拒否。20タスクで事実再現率100%（開発セットの結果）、単発ベースラインは45%。ASXのサイト自体は利用規約で禁止されているためスクレイピングしていません。",
+    },
+    metric: "100% RECALL (DEV SET) · 0 UNSUPPORTED",
+    links: [{ label: "Code ↗", href: "https://github.com/Sanny-Un-Sowadh-Wamik/asx-research-agent" }],
+  },
+  {
+    num: "10",
+    tag: "PYTHON · LIGHTGBM · MLFLOW · FASTAPI · SHAP",
+    title: { en: "Where New Licences Appear — MLOps", jp: "新規ライセンスの出現予測 — MLOps" },
+    body: {
+      en: "Predicts which suburbs get a new liquor licence next month: 93,442 suburb-months, time-based split, leakage tests, calibration, SHAP. The served LightGBM scores PR-AUC 0.356 vs 0.294 for a rolling-rate baseline (gain CI +0.032 to +0.071). MLflow registry, FastAPI service (p95 32 ms at 482 req/s), drift monitoring with a retrain rule; Dockerfile and CI included.",
+      jp: "来月どの郊外に新しい酒類ライセンスが出るかを予測：93,442郊外月、時間分割、リーク検査、較正、SHAP。本番LightGBMのPR-AUCは0.356（直近の発生率ベースライン0.294、改善の信頼区間+0.032〜+0.071）。MLflowレジストリ、FastAPI（p95 32ms、482 req/s）、再学習ルール付きドリフト監視、DockerfileとCIを同梱。",
+    },
+    metric: "PR-AUC 0.356 VS 0.294 BASELINE",
+    links: [{ label: "Code ↗", href: "https://github.com/Sanny-Un-Sowadh-Wamik/licence-mlops" }],
+  },
 ];
 
 const MORE = [
