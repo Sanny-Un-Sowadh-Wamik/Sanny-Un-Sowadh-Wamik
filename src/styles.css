@@ -1656,7 +1656,8 @@ nav[aria-label="Primary"] { background: var(--background) !important; }
 /* Project cards stack: each sticks, then the next slides over it */
 .stack { position: relative; margin-top: 3.5rem; padding-bottom: 1rem; }
 .stack-card {
-  position: sticky; top: calc(76px + var(--i, 0) * 14px); margin-bottom: 3rem;
+  /* A card taller than the screen pins by its bottom edge (--h is its measured height), so nothing is hidden. */
+  position: sticky; top: min(calc(76px + var(--i, 0) * 14px), calc(100svh - var(--h, 0px) - 12px)); margin-bottom: 3rem;
   background: var(--surface); border: 2px solid var(--ink); border-radius: 20px; box-shadow: 6px 6px 0 var(--ink);
   transform-origin: 50% 0; scale: calc(1 - var(--p, 0) * 0.05); translate: 0 calc(var(--p, 0) * -6px);
 }
@@ -1664,7 +1665,7 @@ nav[aria-label="Primary"] { background: var(--background) !important; }
   content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none;
   background: var(--ink); opacity: calc(var(--p, 0) * 0.16);
 }
-@media (min-width: 768px) { .stack-card { top: calc(92px + var(--i, 0) * 18px); margin-bottom: 4rem; } }
+@media (min-width: 768px) { .stack-card { top: min(calc(92px + var(--i, 0) * 18px), calc(100svh - var(--h, 0px) - 12px)); margin-bottom: 4rem; } }
 
 /* Words light up as you scroll through a paragraph */
 .scrub-word {
@@ -2135,15 +2136,28 @@ article.stack-card:active { scale: calc(1 - var(--p, 0) * 0.05); }
    Browsers without support keep the plain sticky stack. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .stack { timeline-scope: --c2, --c3, --c4; }
+    /* One timeline per following card: extend these lists when Key works grows past ten. */
+    .stack { timeline-scope: --c2, --c3, --c4, --c5, --c6, --c7, --c8, --c9, --c10; }
     .stack-card:nth-child(2) { view-timeline: --c2 block; }
     .stack-card:nth-child(3) { view-timeline: --c3 block; }
     .stack-card:nth-child(4) { view-timeline: --c4 block; }
+    .stack-card:nth-child(5) { view-timeline: --c5 block; }
+    .stack-card:nth-child(6) { view-timeline: --c6 block; }
+    .stack-card:nth-child(7) { view-timeline: --c7 block; }
+    .stack-card:nth-child(8) { view-timeline: --c8 block; }
+    .stack-card:nth-child(9) { view-timeline: --c9 block; }
+    .stack-card:nth-child(10) { view-timeline: --c10 block; }
     .stack-card:nth-child(1), .stack-card:nth-child(1)::before { animation-timeline: --c2; }
     .stack-card:nth-child(2), .stack-card:nth-child(2)::before { animation-timeline: --c3; }
     .stack-card:nth-child(3), .stack-card:nth-child(3)::before { animation-timeline: --c4; }
-    .stack-card:nth-child(-n+3) { animation-name: stack-recede; animation-timing-function: linear; animation-fill-mode: both; animation-range: cover 5% cover 33%; }
-    .stack-card:nth-child(-n+3)::before { animation-name: stack-dim; animation-timing-function: linear; animation-fill-mode: both; animation-range: cover 5% cover 33%; }
+    .stack-card:nth-child(4), .stack-card:nth-child(4)::before { animation-timeline: --c5; }
+    .stack-card:nth-child(5), .stack-card:nth-child(5)::before { animation-timeline: --c6; }
+    .stack-card:nth-child(6), .stack-card:nth-child(6)::before { animation-timeline: --c7; }
+    .stack-card:nth-child(7), .stack-card:nth-child(7)::before { animation-timeline: --c8; }
+    .stack-card:nth-child(8), .stack-card:nth-child(8)::before { animation-timeline: --c9; }
+    .stack-card:nth-child(9), .stack-card:nth-child(9)::before { animation-timeline: --c10; }
+    .stack-card:nth-child(-n+9) { animation-name: stack-recede; animation-timing-function: linear; animation-fill-mode: both; animation-range: cover 5% cover 33%; }
+    .stack-card:nth-child(-n+9)::before { animation-name: stack-dim; animation-timing-function: linear; animation-fill-mode: both; animation-range: cover 5% cover 33%; }
     @keyframes stack-recede { from { scale: 1; translate: 0 0; } to { scale: 0.95; translate: 0 -6px; } }
     @keyframes stack-dim { from { opacity: 0; } to { opacity: 0.16; } }
   }
