@@ -84,25 +84,6 @@ type Project = {
 const FEATURED: Project[] = [
   {
     num: "01",
-    tag: "PYTHON · XGBOOST · LSTM · MLFLOW · FASTAPI",
-    title: {
-      en: "Stock-Price Forecasting — MLOps",
-      jp: "株価予測プラットフォーム — MLOps",
-    },
-    body: {
-      en: "Beat ARIMA & a coin-flip on next-day ASX direction (51.8% vs 48.8%) with engineered RSI/MACD/Bollinger features and leakage-free walk-forward CV across 10 equities (18,460 samples). Served via a FastAPI /predict endpoint + Streamlit, MLflow registry, pytest & GitHub Actions CI — running live.",
-      jp: "次の日のASX騰落をARIMA・ランダムウォークに勝る精度で予測（51.8% 対 48.8%）。RSI/MACD/ボリンジャー特徴量とリーク防止のウォークフォワード検証を10銘柄（18,460サンプル）に適用。FastAPI /predict＋Streamlit、MLflowレジストリ、pytest、GitHub Actions CIでライブ稼働。",
-    },
-    metric: "51.8% DIR. ACCURACY",
-    links: [
-      { label: "Live ↗", href: "https://sanny2005-asx-stock-forecaster.hf.space/" },
-      { label: "API ↗", href: "https://sanny2005-asx-forecaster-api.hf.space/docs" },
-      { label: "Code ↗", href: "https://github.com/Sanny-Un-Sowadh-Wamik/stock-forecasting-mlops" },
-    ],
-    featured: true,
-  },
-  {
-    num: "02",
     tag: "PYTHON · XGBOOST · SMOTE · SHAP · FASTAPI WS",
     title: {
       en: "Real-Time Credit-Card Fraud Detection",
@@ -118,37 +99,10 @@ const FEATURED: Project[] = [
       { label: "API ↗", href: "https://sanny2005-fraud-detection-api.hf.space/docs" },
       { label: "Code ↗", href: "https://github.com/Sanny-Un-Sowadh-Wamik/realtime-fraud-detection" },
     ],
+    featured: true,
   },
   {
-    num: "03",
-    tag: "PYTHON · GEOPANDAS · PCA · FOLIUM · STREAMLIT",
-    title: {
-      en: "Melbourne Suburb Liveability Index",
-      jp: "メルボルン居住性指数",
-    },
-    body: {
-      en: "Ranked 260 Greater-Melbourne suburbs on an 8-dimension liveability score — real suburb-boundary geometry (GeoPandas, Vicgrid) with PCA setting the weights (PC1 = 42% of variance). An interactive Folium choropleth re-scores as you move the sliders.",
-      jp: "グレーター・メルボルンの260郊外を8次元の居住性スコアでランク付け。実際の郊外境界ジオメトリ（GeoPandas, Vicgrid）に、手動ではなくPCAで重みを設定（PC1=分散の42%）。スライダー操作で再スコアするインタラクティブなFolium階級区分図として公開。",
-    },
-    metric: "260 SUBURBS · PCA",
-    links: [
-      { label: "Live ↗", href: "https://sanny2005-melbourne-liveability.hf.space/" },
-      { label: "Code ↗", href: "https://github.com/Sanny-Un-Sowadh-Wamik/melbourne-liveability" },
-    ],
-  },
-  {
-    num: "04",
-    tag: "NEXT.JS 14 · TYPESCRIPT · APIFY · CLAUDE API",
-    title: { en: "Vaultr — AI Cashback Engine", jp: "Vaultr — AIキャッシュバック" },
-    body: {
-      en: "An /api/cashback service that pulls live offers from five vetted Australian networks via Apify, runs a Claude pass to drop untrusted sources, and ranks what's left by the user's own spending — with three fallback tiers so the feed always loads.",
-      jp: "/api/cashback サービスがApify経由で厳選した5つの豪州ネットワークからライブのオファーを取得し、Claudeで信頼できないソースを除外、ユーザー自身の支出でランク付け。キーが欠けてもフィードが読み込まれる3段階のフォールバック付き。",
-    },
-    metric: "AI CASHBACK ENGINE",
-    links: [{ label: "Code ↗", href: "https://github.com/Sanny-Un-Sowadh-Wamik/thevaultr" }],
-  },
-  {
-    num: "05",
+    num: "02",
     tag: "PYTHON · DUCKDB · DBT · AIRFLOW · TERRAFORM",
     title: { en: "Victorian Liquor-Licence Lakehouse", jp: "ビクトリア州酒類ライセンス・レイクハウス" },
     body: {
@@ -159,18 +113,7 @@ const FEATURED: Project[] = [
     links: [{ label: "Code ↗", href: "https://github.com/Sanny-Un-Sowadh-Wamik/liquor-licence-lakehouse" }],
   },
   {
-    num: "06",
-    tag: "JAVASCRIPT · POWER BI (TMDL) · DAX · PYTHON",
-    title: { en: "Liquor Licence Market Dashboard", jp: "酒類ライセンス市場ダッシュボード" },
-    body: {
-      en: "An offline five-page dashboard on the licence register (growth, geography, churn, CBD foot traffic, method), with council-level per-1,000-resident rates from ABS and City of Melbourne pedestrian counts. Ships a generated Power BI semantic model (22 DAX measures, row-level security; not opened in Power BI Desktop), a data dictionary and a five-finding insights memo. Light and dark appearance.",
-      jp: "ライセンス台帳に基づくオフライン5ページのダッシュボード（成長、地理、離脱、CBD人流、手法）。ABSの人口と市の歩行者カウントで議会別の人口1,000人あたり指標を算出。生成したPower BIセマンティックモデル（DAX 22指標、行レベルセキュリティ。Power BI Desktopでは未検証）、データ辞書、5つの発見を含むインサイトメモ付き。ライト/ダーク対応。",
-    },
-    metric: "5 PAGES · 22 DAX MEASURES",
-    links: [{ label: "Code ↗", href: "https://github.com/Sanny-Un-Sowadh-Wamik/licence-market-dashboard" }],
-  },
-  {
-    num: "07",
+    num: "03",
     tag: "PYTHON · RAG · BM25 + DENSE · RERANKING · FASTAPI",
     title: { en: "Liquor-Law RAG with Evaluation", jp: "酒類法RAGと評価" },
     body: {
@@ -181,29 +124,7 @@ const FEATURED: Project[] = [
     links: [{ label: "Code ↗", href: "https://github.com/Sanny-Un-Sowadh-Wamik/liquor-law-rag" }],
   },
   {
-    num: "08",
-    tag: "PYTHON · CAUSAL INFERENCE · FORECASTING · LIGHTGBM",
-    title: { en: "Late-Night Licences vs Foot Traffic", jp: "深夜営業ライセンスと歩行者数" },
-    body: {
-      en: "Do late-night licences lift CBD foot traffic? A pre-registered difference-in-differences (Callaway–Sant'Anna estimator written from scratch and validated by simulation, where plain TWFE was biased) over 34 treated and 21 never-treated sensors. Estimate +5.7% (95% CI −0.5% to +13.1%): inconclusive at this sample size, placebos null. Plus rolling-origin forecasting benchmarks.",
-      jp: "深夜営業ライセンスはCBDの歩行者数を押し上げるか？事前登録した差の差分析（Callaway–Sant'Anna推定量を自作しシミュレーションで検証。単純なTWFEは偏りあり）。処置34・未処置21のセンサー。推定+5.7%（95%信頼区間 −0.5%〜+13.1%）でこのサンプルでは決定的ではなく、プラセボは無効果。ローリングオリジン予測のベンチマーク付き。",
-    },
-    metric: "+5.7% · 95% CI −0.5% TO +13.1%",
-    links: [{ label: "Code ↗", href: "https://github.com/Sanny-Un-Sowadh-Wamik/latenight-footfall" }],
-  },
-  {
-    num: "09",
-    tag: "PYTHON · AGENTS · TOOL USE · EVALS · FASTAPI",
-    title: { en: "ASX Drinks Research Agent", jp: "ASX飲料リサーチ・エージェント" },
-    body: {
-      en: "A tool-using agent that reads Endeavour Group's published results documents and writes notes where every figure has a page and a verbatim quote; unsupported facts are dropped. Step/token/time budgets, replayable traces, prompt-injection defences, advice refusals. 100% fact recall on 20 tasks (a development-set result) vs 45% for a single-shot baseline. ASX's own site is not scraped: its terms prohibit it.",
-      jp: "Endeavour Groupの公開決算資料を読み、すべての数値にページと原文引用を付けてノートを作成するツール利用エージェント。裏付けのない事実は除外。ステップ/トークン/時間の予算、再生可能なトレース、プロンプトインジェクション対策、投資助言の拒否。20タスクで事実再現率100%（開発セットの結果）、単発ベースラインは45%。ASXのサイト自体は利用規約で禁止されているためスクレイピングしていません。",
-    },
-    metric: "100% RECALL (DEV SET) · 0 UNSUPPORTED",
-    links: [{ label: "Code ↗", href: "https://github.com/Sanny-Un-Sowadh-Wamik/asx-research-agent" }],
-  },
-  {
-    num: "10",
+    num: "04",
     tag: "PYTHON · LIGHTGBM · MLFLOW · FASTAPI · SHAP",
     title: { en: "Where New Licences Appear — MLOps", jp: "新規ライセンスの出現予測 — MLOps" },
     body: {
@@ -216,6 +137,42 @@ const FEATURED: Project[] = [
 ];
 
 const MORE = [
+  {
+    tag: "JAVASCRIPT · DAX",
+    t: { en: "Liquor Licence Dashboard", jp: "酒類ライセンス市場ダッシュボード" },
+    p: { en: "Live demo: growth, churn and foot traffic", jp: "ライブデモ：成長・離脱・人流" },
+    href: "https://sanny-un-sowadh-wamik.github.io/licence-market-dashboard/",
+  },
+  {
+    tag: "PYTHON · MLFLOW",
+    t: { en: "Stock-Price Forecasting — MLOps", jp: "株価予測 — MLOps" },
+    p: { en: "Pipeline: MLflow, FastAPI, CI · 51.8% vs 48.8% baseline", jp: "MLflow・FastAPI・CIのパイプライン（51.8% 対 48.8%）" },
+    href: "https://github.com/Sanny-Un-Sowadh-Wamik/stock-forecasting-mlops",
+  },
+  {
+    tag: "PYTHON · GEOPANDAS",
+    t: { en: "Suburb Liveability Index", jp: "メルボルン居住性指数" },
+    p: { en: "Live demo: 260 suburbs, PCA-weighted", jp: "ライブデモ：260郊外、PCAで重み付け" },
+    href: "https://sanny2005-melbourne-liveability.hf.space/",
+  },
+  {
+    tag: "TYPESCRIPT",
+    t: { en: "Vaultr — AI Cashback Engine", jp: "Vaultr — AIキャッシュバック" },
+    p: { en: "Live offers ranked by your spending", jp: "支出に合わせてオファーをランク付け" },
+    href: "https://github.com/Sanny-Un-Sowadh-Wamik/thevaultr",
+  },
+  {
+    tag: "PYTHON",
+    t: { en: "Late-Night Licences vs Foot Traffic", jp: "深夜営業ライセンスと歩行者数" },
+    p: { en: "Causal study with an honest null result", jp: "因果分析（有意な効果なし）" },
+    href: "https://github.com/Sanny-Un-Sowadh-Wamik/latenight-footfall",
+  },
+  {
+    tag: "PYTHON",
+    t: { en: "ASX Drinks Research Agent", jp: "ASX飲料リサーチ・エージェント" },
+    p: { en: "Figures cited to page and quote", jp: "ページと引用付きの数値" },
+    href: "https://github.com/Sanny-Un-Sowadh-Wamik/asx-research-agent",
+  },
   {
     tag: "PYTHON · SQL",
     t: { en: "Click & Collect Analysis", jp: "Click & Collect 行動分析" },
