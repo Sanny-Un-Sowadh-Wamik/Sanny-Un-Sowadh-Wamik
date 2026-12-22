@@ -1921,6 +1921,20 @@ function Skills({ lang }: { lang: Lang }) {
 function ProjectsFeatured({ lang }: { lang: Lang }) {
   const stackRef = useRef<HTMLDivElement>(null);
 
+  // Publish each card's height so CSS can keep tall cards fully readable while they stack
+  useEffect(() => {
+    const root = stackRef.current;
+    if (!root || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver((entries) => {
+      for (const { target } of entries) {
+        const card = target as HTMLElement;
+        card.style.setProperty("--h", `${card.offsetHeight}px`);
+      }
+    });
+    root.querySelectorAll(".stack-card").forEach((card) => observer.observe(card));
+    return () => observer.disconnect();
+  }, []);
+
   // Each card shrinks and darkens a little as the next one slides over it
   useEffect(() => {
     const root = stackRef.current;
