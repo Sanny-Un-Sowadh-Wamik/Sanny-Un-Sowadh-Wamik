@@ -121,7 +121,10 @@ const FEATURED: Project[] = [
       jp: "リカー・コントロール・ビクトリアのガイダンス66ページに対する検索拡張Q&A。BM25＋密ベクトルのハイブリッド検索、クロスエンコーダ再ランク、引用検証、ライセンスデータへの読み取り専用クエリツール。手書き81問（うち54問はホールドアウト）で評価：事実質問69%、回答不能質問への拒否100%、誤拒否2%。抽出型ジェネレータでLLMは未評価。法律本文はホスト側が自動アクセスを拒否するため未取り込み。",
     },
     metric: "69% FACTUAL · 100% REFUSALS",
-    links: [{ label: "Code ↗", href: "https://github.com/Sanny-Un-Sowadh-Wamik/liquor-law-rag" }],
+    links: [
+      { label: "Live ↗", href: "https://huggingface.co/spaces/Sanny2005/liquor-law-assistant" },
+      { label: "Code ↗", href: "https://github.com/Sanny-Un-Sowadh-Wamik/liquor-law-rag" },
+    ],
   },
   {
     num: "04",
