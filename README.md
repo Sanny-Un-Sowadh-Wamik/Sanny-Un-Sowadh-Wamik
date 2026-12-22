@@ -55,7 +55,7 @@ The lakehouse, retrieval system and MLOps service belong to a six-project series
     <td><b>Liquor-law RAG with evaluation</b><br><sub>Python · BM25 + dense · reranking · FastAPI</sub></td>
     <td>Cited Q&amp;A over 66 Liquor Control Victoria guidance pages with hybrid retrieval, reranking and a citation verifier. Evaluated on 81 hand-written questions, 54 held out. Extractive, no LLM evaluated; the Act itself is not ingested.</td>
     <td><b>69%</b> factual · <b>100%</b> correct refusals<br><sub>2% false refusals</sub></td>
-    <td><a href="https://github.com/Sanny-Un-Sowadh-Wamik/liquor-law-rag">Code</a></td>
+    <td><a href="https://huggingface.co/spaces/Sanny2005/liquor-law-assistant">Live</a> · <a href="https://github.com/Sanny-Un-Sowadh-Wamik/liquor-law-rag">Code</a></td>
   </tr>
   <tr>
     <td><b>Where new licences appear (MLOps)</b><br><sub>Python · LightGBM · MLflow · FastAPI · SHAP</sub></td>
